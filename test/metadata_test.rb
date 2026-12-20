@@ -386,7 +386,7 @@ class MetadataTest < Minitest::Test
               org.add_element("md:OrganizationName", 'xml:lang' => "en-US").text = 'ACME Inc.'
               org.add_element("md:OrganizationDisplayName", 'xml:lang' => "en-US").text = 'ACME'
               org.add_element("md:OrganizationURL", 'xml:lang' => "en-US").text = 'https://www.acme.com'
-              root.insert_after(root.children[3], org)
+              root.add_element(org)
             end
           end
         end
