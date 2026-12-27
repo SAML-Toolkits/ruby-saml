@@ -83,6 +83,17 @@ class SloLogoutresponseTest < Minitest::Test
       assert_match(/Destination='http:\/\/unauth.com\/logout\/return'/, inflated)
     end
 
+    it "appends the params to the query string of the response location" do
+      settings.idp_slo_response_service_url = "http://unauth.com/logout/return?tenant=1"
+      unauth_url = OneLogin::RubySaml::SloLogoutresponse.new.create(settings, logout_request.id)
+      assert_match(/^http:\/\/unauth\.com\/logout\/return\?tenant=1&SAMLResponse=/, unauth_url)
+
+      settings.idp_slo_service_url = "http://unauth.com/logout?tenant=1"
+      settings.idp_slo_response_service_url = "http://unauth.com/logout/return"
+      unauth_url = OneLogin::RubySaml::SloLogoutresponse.new.create(settings, logout_request.id)
+      assert_match(/^http:\/\/unauth\.com\/logout\/return\?SAMLResponse=/, unauth_url)
+    end
+
     describe "playgin with preix" do
       it "creates request with ID prefixed with default '_'" do
         request = OneLogin::RubySaml::SloLogoutresponse.new
