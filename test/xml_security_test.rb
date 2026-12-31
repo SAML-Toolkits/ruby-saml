@@ -358,6 +358,13 @@ class XmlSecurityTest < Minitest::Test
           it 'is valid' do
             assert document.validate_document(fingerprint, true), 'Document should be valid'
           end
+
+          it 'uses the assertion ID when the Reference URI is removed after signing' do
+            document.elements['//ds:Reference'].delete_attribute('URI')
+
+            assert_equal document.elements['//saml:Assertion'].attributes['ID'], document.signed_element_id
+            refute document.validate_document(fingerprint)
+          end
         end
       end
 
