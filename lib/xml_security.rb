@@ -480,7 +480,7 @@ module XMLSecurity
 
       return nil if reference_element.nil?
 
-      sei = reference_element.attribute("URI").value[1..-1]
+      sei = reference_element.attributes["URI"].to_s[1..-1]
       sei.nil? ? reference_element.parent.parent.parent.attribute("ID").value : sei
     end
 
